@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <aside class="card sidebar" aria-labelledby="app-title">
+      <header class="sidebar-header">
+        <p class="eyebrow">Weather Dashboard</p>
+        <h1 id="app-title">Hava durumunu hızlıca öğren</h1>
+        <p class="subtext">
+          Şehir arat, güncel sıcaklığı gör, hava durumunu takip et ve kaydettiğin şehirler arasında tek tıkla geçiş yap.
+        </p>
+      </header>
+
+      <section aria-labelledby="search-title" class="panel-section">
+        <h2 id="search-title" class="sr-only">Şehir arama</h2>
+
+        <form id="searchForm" class="search-form">
+          <label for="cityInput">Şehir adı</label>
+          <div class="input-group">
+            <input
+              id="cityInput"
+              type="text"
+              placeholder="Örn: Istanbul"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="primary-btn">Ara</button>
+          </div>
+        </form>
+      </section>
+
+      <section aria-labelledby="saved-title" class="panel-section">
+        <header class="section-head">
+          <h2 id="saved-title">Kayıtlı şehirler</h2>
+          <button id="clearSavedBtn" type="button" class="ghost-btn">Temizle</button>
+        </header>
+
+        <ul id="savedCitiesList" class="saved-cities" aria-live="polite"></ul>
+      </section>
+
+      <section class="stats" aria-label="Hava durumu kısa bilgiler">
+        <article class="mini-stat">
+          <h2 class="sr-only">Nem</h2>
+          <strong id="humidityValue">--%</strong>
+          <span>Nem</span>
+        </article>
+
+        <article class="mini-stat">
+          <h2 class="sr-only">Rüzgar</h2>
+          <strong id="windValue">-- km/h</strong>
+          <span>Rüzgar</span>
+        </article>
+
+        <article class="mini-stat">
+          <h2 class="sr-only">Hissedilen</h2>
+          <strong id="feelsLikeValue">--°C</strong>
+          <span>Hissedilen</span>
+        </article>
+      </section>
+    </aside>
+
+    <section class="card content" aria-labelledby="weather-title">
+      <header class="content-header">
+        <div>
+          <p class="eyebrow">Current Weather</p>
+          <h2 id="weather-title">Güncel hava durumu</h2>
+        </div>
+      </header>
+
+      <section id="messageBox" class="message-box" aria-live="polite">
+        Bir şehir aratmaya başla.
+      </section>
+
+      <section id="weatherCard" class="weather-card hidden" aria-label="Hava durumu kartı">
+        <header class="weather-main">
+          <div>
+            <p id="currentDate" class="current-date"></p>
+            <h3 id="cityName" class="city-name">--</h3>
+            <p id="weatherDesc" class="weather-desc">--</p>
+          </div>
+
+          <div class="temperature-box">
+            <img id="weatherIcon" src="" alt="" class="weather-icon" />
+            <p id="temperature" class="temperature">--°C</p>
+          </div>
+        </header>
+
+        <section class="details-grid" aria-label="Hava durumu detayları">
+          <article class="detail-card">
+            <h4>Minimum</h4>
+            <p id="minTemp">--°C</p>
+          </article>
+
+          <article class="detail-card">
+            <h4>Maksimum</h4>
+            <p id="maxTemp">--°C</p>
+          </article>
+
+          <article class="detail-card">
+            <h4>Basınç</h4>
+            <p id="pressureValue">-- hPa</p>
+          </article>
+
+          <article class="detail-card">
+            <h4>Koordinatlar</h4>
+            <p id="coordValue">--</p>
+          </article>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
